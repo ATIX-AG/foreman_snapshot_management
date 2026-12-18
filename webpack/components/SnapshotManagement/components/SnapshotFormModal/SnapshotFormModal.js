@@ -25,7 +25,7 @@ const SnapshotFormModal = ({
   const displayCount = selectedHostsCount === 0 ? 1 : selectedHostsCount;
   const hasSelection = selectedHostsCount > 0 || host;
   const header = (
-    <Content className="pf-v5-u-mb-md">
+    <Content className="pf-v6-u-mb-md">
       <Title headingLevel="h1" size="3xl" ouiaId="snapshot-modal-title">
         {__('Create snapshot')}
       </Title>
@@ -33,7 +33,7 @@ const SnapshotFormModal = ({
       {hasSelection && (
         <Content
           component="small"
-          className="pf-v5-u-color-200 pf-v5-u-font-size-sm pf-v5-u-mt-sm"
+          className="pf-v6-u-color-200 pf-v6-u-font-size-sm pf-v6-u-mt-sm"
           ouiaId="snapshot-modal-hosts-count"
         >
           {sprintf(

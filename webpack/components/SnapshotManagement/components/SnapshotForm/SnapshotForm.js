@@ -98,7 +98,7 @@ const SnapshotForm = ({
       {({ handleSubmit: formikSubmit, isSubmitting, status }) => (
         <Card
           isCompact
-          className="pf-v5-u-border pf-v5-u-border-100 pf-v5-u-rounded pf-v5-u-p-md"
+          className="pf-v6-u-border pf-v6-u-border-100 pf-v6-u-rounded pf-v6-u-p-md"
           ouiaId="snapshot-form-card"
         >
           <CardBody>
@@ -135,7 +135,7 @@ const SnapshotForm = ({
                   </Popover>
                 }
               >
-                <div className="pf-v5-u-mt-sm">
+                <div className="pf-v6-u-mt-sm">
                   <Select
                     id="snapshot-mode-select"
                     isOpen={isSelectOpen}
@@ -175,7 +175,7 @@ const SnapshotForm = ({
                   </Select>
 
                   {selectAllMode && capabilities.quiesceOption && (
-                    <HelperText isLiveRegion className="pf-v5-u-mt-xs">
+                    <HelperText isLiveRegion className="pf-v6-u-mt-xs">
                       <HelperTextItem variant="warning">
                         {__(
                           'Warning: In Select All mode, we cannot guarantee that all hosts support the quiesce option as the data is not available. If a host does not support quiesce, the snapshot creation may fail for that host.'
@@ -185,7 +185,7 @@ const SnapshotForm = ({
                   )}
 
                   {!canSupportQuiesce && capabilities.quiesceOption && (
-                    <HelperText isLiveRegion className="pf-v5-u-mt-xs">
+                    <HelperText isLiveRegion className="pf-v6-u-mt-xs">
                       <HelperTextItem variant="error">
                         {__(
                           'Note: Not all selected hosts support quiesce. The quiesce option is disabled.'
@@ -197,7 +197,7 @@ const SnapshotForm = ({
               </FormGroup>
 
               {status && (
-                <HelperText isLiveRegion className="pf-v5-u-mt-sm">
+                <HelperText isLiveRegion className="pf-v6-u-mt-sm">
                   <HelperTextItem variant="error">{status}</HelperTextItem>
                 </HelperText>
               )}
