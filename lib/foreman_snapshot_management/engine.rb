@@ -7,7 +7,7 @@ module ForemanSnapshotManagement
     initializer 'foreman_snapshot_management.register_plugin', before: :finisher_hook do |app|
       app.reloader.to_prepare do
         Foreman::Plugin.register :foreman_snapshot_management do
-          requires_foreman '>= 3.13'
+          requires_foreman '>= 5.2'
           register_gettext
 
           # Add Global files for extending foreman-core components and routes
