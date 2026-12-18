@@ -1,5 +1,6 @@
-.snapshot-create {
-  font-size: var(--pf-v5-global--FontSize--md);
-  margin-bottom: 20px;
-  margin-top: 10px;
+.snapshot-card-header {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
 }

@@ -1,10 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { Button } from 'patternfly-react';
 
-import { translate as __ } from 'foremanReact/common/I18n';
 import SnapshotFormModal from './components/SnapshotFormModal';
-import useSnapshotFormModal from './components/SnapshotFormModal/useSnapshotFormModal';
 import SnapshotList from './components/SnapshotList/SnapshotList';
 import './snapshotManagement.scss';
 
@@ -16,13 +13,9 @@ const SnapshotManagement = ({
   ...props
 }) => {
   const children = [];
-  const { setModalOpen } = useSnapshotFormModal();
 
   if (!host) return null;
 
-  const onCreateClick = () => {
-    setModalOpen();
-  };
   const allowedHostAttr = ['id', 'name'];
   const filteredHost = {
     ...Object.keys(host)
@@ -44,15 +37,6 @@ const SnapshotManagement = ({
         host={filteredHost}
         onSubmit={onSubmit}
       />
-    );
-    children.push(
-      <Button
-        key="snapshot-create-button"
-        onClick={onCreateClick}
-        className="snapshot-create"
-      >
-        {__('Create Snapshot')}
-      </Button>
     );
   }
 

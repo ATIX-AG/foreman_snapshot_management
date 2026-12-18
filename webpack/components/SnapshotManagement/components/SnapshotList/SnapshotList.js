@@ -162,7 +162,7 @@ const SnapshotList = ({
   const columnCount = hasActions ? 3 : 2;
 
   return (
-    <div>
+    <div className="snapshot-list">
       <Table
         aria-label={__('Snapshot List')}
         variant="compact"
@@ -170,7 +170,7 @@ const SnapshotList = ({
       >
         <Thead>
           <Tr ouiaId="snapshot-list-row-head">
-            <Th>{__('Snapshot')}</Th>
+            <Th>{__('Name')}</Th>
             <Th>{__('Description')}</Th>
             {hasActions && <Th>{__('Action')}</Th>}
           </Tr>
@@ -195,7 +195,7 @@ const SnapshotList = ({
               const isEditingRow = inlineEditController.isEditing({ rowData });
               return (
                 <Tr key={rowData.id} ouiaId={`snapshot-row-${rowData.id}`}>
-                  <Td dataLabel={__('Snapshot')}>
+                  <Td dataLabel={__('Name')}>
                     {renderCell(rowData, 'name', isEditingRow)}
                   </Td>
                   <Td dataLabel={__('Description')}>

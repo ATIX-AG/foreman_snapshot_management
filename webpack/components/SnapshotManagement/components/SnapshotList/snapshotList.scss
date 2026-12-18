@@ -1,7 +1,11 @@
+// Align table content with the card header edges
+.snapshot-list .pf-v6-c-table {
+  --pf-v6-c-table--cell--first-last-child--PaddingInline: 0;
+}
 
 .snapshot-date {
-  color: var(--pf-v5-global--secondary-color--100);
-  font-size: calc(var(--pf-v5-global--icon--FontSize--sm) * 0.9);
+  color: var(--pf-t--global--text--color--subtle);
+  font-size: var(--pf-t--global--font--size--sm);
 }
 
 .description {

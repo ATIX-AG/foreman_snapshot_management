@@ -28,7 +28,7 @@ const SnapshotFormField = ({ name, label, type, required, ouiaId }) => (
             onChange={field.onChange}
             onBlur={field.onBlur}
             validated={error ? 'error' : 'default'}
-            className="pf-v5-u-w-90"
+            className="pf-v6-u-w-90"
             {...(type === 'textarea'
               ? { resizeOrientation: 'vertical' }
               : { type, ouiaId })}

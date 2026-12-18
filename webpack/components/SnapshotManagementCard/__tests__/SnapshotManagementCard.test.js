@@ -1,7 +1,18 @@
 import React from 'react';
-import { render } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 
 import SnapshotManagementCard from '../SnapshotManagementCard';
+
+const mockSetModalOpen = jest.fn();
+
+jest.mock(
+  '../../SnapshotManagement/components/SnapshotFormModal/useSnapshotFormModal',
+  () => ({
+    __esModule: true,
+    default: () => ({ setModalOpen: mockSetModalOpen }),
+  })
+);
 
 jest.mock('../../SnapshotManagement', () => () => (
   <div data-testid="snapshot-management" />
@@ -79,5 +90,25 @@ describe('SnapshotManagementCard', () => {
       <SnapshotManagementCard hostDetails={details} />
     );
     expect(getByTestId('snapshot-management')).toBeInTheDocument();
+  });
+
+  it('opens the modal from the header create button', () => {
+    render(<SnapshotManagementCard hostDetails={hostDetails} />);
+    userEvent.click(screen.getByRole('button', { name: 'Create Snapshot' }));
+    expect(mockSetModalOpen).toHaveBeenCalled();
+  });
+
+  it('hides the create button without permission', () => {
+    render(
+      <SnapshotManagementCard
+        hostDetails={{
+          ...hostDetails,
+          permissions: { ...hostDetails.permissions, create_snapshots: false },
+        }}
+      />
+    );
+    expect(
+      screen.queryByRole('button', { name: 'Create Snapshot' })
+    ).not.toBeInTheDocument();
   });
 });

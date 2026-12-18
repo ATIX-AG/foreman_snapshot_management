@@ -25,23 +25,21 @@ export const renderListEntryButtons = (
     return (
       <div className="snapshot-action-buttons">
         <Button
+          icon={<CheckIcon />}
           key="confirm-button"
           variant="plain"
           aria-label={__('Confirm')}
           onClick={() => inlineEditController.onConfirm({ rowData })}
           ouiaId={`snapshot-confirm-button-${rowData.id}`}
-        >
-          <CheckIcon />
-        </Button>
+        />
         <Button
+          icon={<TimesIcon />}
           key="cancel-button"
           variant="plain"
           aria-label={__('Cancel')}
           onClick={() => inlineEditController.onCancel({ rowData })}
           ouiaId={`snapshot-cancel-edit-button-${rowData.id}`}
-        >
-          <TimesIcon />
-        </Button>
+        />
       </div>
     );
   }
@@ -51,21 +49,21 @@ export const renderListEntryButtons = (
   if (canUpdate) {
     buttons.push(
       <Button
+        icon={<PencilAltIcon />}
         key="edit-button"
         variant="plain"
         isDisabled={disabled}
         aria-label={__('edit entry')}
         onClick={() => inlineEditController.onActivate({ rowData })}
         ouiaId={`snapshot-edit-button-${rowData.id}`}
-      >
-        <PencilAltIcon />
-      </Button>
+      />
     );
   }
 
   if (canRevert) {
     buttons.push(
       <Button
+        icon={<HistoryIcon />}
         key="rollback-button"
         variant="plain"
         isDisabled={disabled}
@@ -75,15 +73,14 @@ export const renderListEntryButtons = (
           snapshotRollbackAction(host, rowData)
         }
         ouiaId={`snapshot-rollback-button-${rowData.id}`}
-      >
-        <HistoryIcon />
-      </Button>
+      />
     );
   }
 
   if (canDelete) {
     buttons.push(
       <Button
+        icon={<TrashIcon />}
         key="delete-button"
         variant="plain"
         isDisabled={disabled}
@@ -93,9 +90,7 @@ export const renderListEntryButtons = (
           snapshotDeleteAction(host, rowData)
         }
         ouiaId={`snapshot-delete-button-${rowData.id}`}
-      >
-        <TrashIcon />
-      </Button>
+      />
     );
   }
 
