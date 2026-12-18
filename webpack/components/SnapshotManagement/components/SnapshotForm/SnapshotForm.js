@@ -121,19 +121,17 @@ const SnapshotForm = ({
               <FormGroup
                 label={__('Snapshot Mode')}
                 fieldId="snapshot-mode-select"
-                labelIcon={
+                labelHelp={
                   <Popover
                     bodyContent={__(
                       "Select Snapshot Mode between 'Disk only' (default) or mutually exclusive options, 'Memory' (includes RAM) and 'Quiesce'."
                     )}
                   >
-                    <Button
+                    <Button icon={<HelpIcon />}
                       variant="plain"
                       aria-label={__('Snapshot mode help')}
                       ouiaId="snapshot-mode-help-button"
-                    >
-                      <HelpIcon />
-                    </Button>
+                     />
                   </Popover>
                 }
               >
