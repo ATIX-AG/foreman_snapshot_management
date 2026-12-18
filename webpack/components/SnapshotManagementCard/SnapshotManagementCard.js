@@ -56,13 +56,12 @@ const SnapshotManagementCard = ({ hostDetails, ...props }) => {
             {hostDetails.permissions.create_snapshots && (
               <Tooltip content={__('Create Snapshot')}>
                 <Button
+                  icon={<PlusIcon />}
                   variant="plain"
                   ouiaId="snapshot-create-button"
                   aria-label={__('Create Snapshot')}
                   onClick={setModalOpen}
-                >
-                  <PlusIcon />
-                </Button>
+                />
               </Tooltip>
             )}
           </div>
