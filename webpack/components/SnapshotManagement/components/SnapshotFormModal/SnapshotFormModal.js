@@ -1,14 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import {
-	Title,
-	Content,
-	
-} from '@patternfly/react-core';
-import {
-	Modal,
-	ModalVariant
-} from '@patternfly/react-core/deprecated';
+import { Title, Content } from '@patternfly/react-core';
+import { Modal, ModalVariant } from '@patternfly/react-core/deprecated';
 import { translate as __, sprintf } from 'foremanReact/common/I18n';
 import SnapshotForm from '../SnapshotForm';
 import { SNAPSHOT_FORM_MODAL } from './SnapshotFormModalConstants';

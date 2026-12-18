@@ -1,6 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { Button } from 'patternfly-react';
+import { Button } from '@patternfly/react-core';
 
 import { translate as __ } from 'foremanReact/common/I18n';
 import SnapshotFormModal from './components/SnapshotFormModal';
@@ -48,6 +48,8 @@ const SnapshotManagement = ({
     children.push(
       <Button
         key="snapshot-create-button"
+        variant="primary"
+        ouiaId="snapshot-create-button"
         onClick={onCreateClick}
         className="snapshot-create"
       >

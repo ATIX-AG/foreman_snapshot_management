@@ -127,11 +127,12 @@ const SnapshotForm = ({
                       "Select Snapshot Mode between 'Disk only' (default) or mutually exclusive options, 'Memory' (includes RAM) and 'Quiesce'."
                     )}
                   >
-                    <Button icon={<HelpIcon />}
+                    <Button
+                      icon={<HelpIcon />}
                       variant="plain"
                       aria-label={__('Snapshot mode help')}
                       ouiaId="snapshot-mode-help-button"
-                     />
+                    />
                   </Popover>
                 }
               >
